@@ -1,202 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="Enligence">
-    <title>Enligence Technology Labs</title>
-    <link rel="icon" href="assets/img/brand/favicon.png" type="image/png">
-    <link rel="stylesheet" href="assets/css/quick-website.css" id="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enligence AI Labs</title>
+<meta name="claude:search" content="Company website for Enligence AI Labs, makers of Sopan, one platform for colleges from first class to first job, and Pragya, an AI engine that evaluates skills. A deep navy page with a glowing skill constellation, a staircase of prerequisites you can rebuild by picking a goal, a live evaluation demo, and sections on the platform, the founder and contact.">
+<meta name="description" content="Enligence AI Labs builds Sopan, one platform for everyone in a college from first class to first job, and Pragya, the AI engine that evaluates skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1230;--bg2:#101b44;--ink:#eef1fb;--soft:#aab4d6;--line:#25336a;--indigo:#5b6cff;--sky:#8fd3ff;--rose:#ff5c8a;--card:#131f4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.06;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.02em}h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.01em}h3{font-size:20px;font-weight:500}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px);position:relative}.wrap{max-width:1180px;margin:auto;position:relative}
+.tag{color:var(--rose);font-weight:600;margin-bottom:10px}
+.muted{color:var(--soft)}
+#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--rose));width:0;z-index:20}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;padding:0 max(5vw,16px);transition:background .3s}
+nav.on{background:rgba(10,18,48,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px;flex-wrap:wrap}
+nav b{font:700 20px "Space Grotesk",sans-serif;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b i{width:22px;height:22px;display:inline-block;background:conic-gradient(from 200deg,var(--indigo),var(--rose),var(--sky),var(--indigo));clip-path:polygon(0 100%,0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%)}
+nav a{text-decoration:none;color:var(--soft);padding:10px 0}nav a:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:96px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{width:100%}
+.hero h1{max-width:13ch}.hero p{font-size:clamp(17px,1.6vw,20px);color:#cdd5f2;max-width:52ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;margin:8px 10px 0 0;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--rose);color:#14112a}.btn.s{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #4a5aa8}
+.btn.p:hover{filter:brightness(1.08)}
+.stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:44px}
+.stats div{font-size:14px;color:var(--soft)}.stats strong{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:var(--soft);padding:0 16px}
+.gap{background:var(--bg2)}
+.gapgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.meter{margin:18px 0 6px;height:56px;border-radius:12px;background:#1d2a5e;overflow:hidden;display:flex}
+.meter span{display:flex;align-items:center;padding-left:16px;font-weight:600;white-space:nowrap}
+.meter .y{background:var(--sky);color:#0a1230;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.meter .n{flex:1;color:var(--soft);justify-content:flex-end;padding-right:16px}
+.big{font:700 clamp(54px,8vw,104px)/1 "Space Grotesk",sans-serif;color:var(--rose)}
+small.src{display:block;color:#8b97c2;font-size:13px;margin-top:6px}
+.pile{position:relative;height:420px}
+.chip{position:absolute;left:50%;top:50%;padding:10px 16px;border-radius:10px;background:#1b2757;border:1px solid #2f3f80;font-size:14px;white-space:nowrap;transition:left 1.1s cubic-bezier(.2,.8,.2,1),top 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s,opacity .8s .5s}
+.core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(320px,80%);padding:26px;border-radius:20px;background:linear-gradient(140deg,#3d4fd8,#7a3fd0 60%,#ff5c8a);text-align:center;opacity:0;scale:.6;transition:opacity .9s .6s,scale .9s .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px -20px #ff5c8a88}
+.core b{display:block;font:700 34px "Space Grotesk",sans-serif}.core span{font-size:14px;color:#f3eaff}
+.pile.join .core{opacity:1;scale:1}.pile.join .chip{opacity:0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:36px}
+.roles div{padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.roles b{display:block;font-family:"Space Grotesk",sans-serif}.roles span{font-size:14px;color:var(--soft)}
+.stairs{background:linear-gradient(180deg,var(--bg),#0d1a4a)}
+.goals{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.goals button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3a4a90;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.goals button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#flight{display:flex;flex-direction:column-reverse;gap:8px;margin-top:26px}
+.step{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);opacity:0;translate:-24px 0;transition:opacity .5s,translate .5s cubic-bezier(.2,.8,.2,1)}
+.step.in{opacity:1;translate:0 0}
+.step em{font-style:normal;font-size:13px;color:var(--soft);margin-left:auto;text-align:right}
+.step i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;background:#26357a;color:#cfd6ff;font-style:normal;transition:background .4s}
+.step.goal{background:linear-gradient(90deg,#3d4fd8,#ff5c8a);border-color:transparent}.step.goal i{background:#fff;color:#3d4fd8}.step.goal em{color:#fff}
+.step.done i{background:var(--sky);color:#0a1230}
+.ex{font-size:13px;color:#8b97c2;margin-top:14px}
+.pragya{background:#080f28}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.term{border-radius:16px;background:#0f1a40;border:1px solid #2a3a78;overflow:hidden;box-shadow:0 40px 90px -40px #5b6cff88}
+.term header{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #22306a;font-size:13px;color:var(--soft)}
+.term header i{width:10px;height:10px;border-radius:50%;background:#2e3d7c}.term header span{margin-left:8px}
+.term .body{padding:20px}
+.q{font-size:14px;color:var(--soft);margin-bottom:6px}
+#ans{min-height:7.2em;font-size:15px;background:#0a1434;border-radius:10px;padding:14px;margin-bottom:16px}
+#ans::after{content:"▍";color:var(--rose);animation:blink 1s steps(1) infinite}
+#ans.end::after{content:""}
+@keyframes blink{50%{opacity:0}}
+.crit{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.crit .t{height:10px;border-radius:99px;background:#1d2a5e;overflow:hidden}.crit .t b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--sky));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.crit .v{text-align:right;font-weight:600}
+#fb{margin-top:14px;font-size:14px;color:#cfd6f2;min-height:4.8em;opacity:0;transition:opacity .6s}
+#fb.in{opacity:1}#fb b{color:var(--sky)}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.uses div{padding:14px 16px;border-radius:12px;background:#111b44;border:1px solid #22306a}.uses b{display:block;font-family:"Space Grotesk",sans-serif}.uses span{font-size:14px;color:var(--soft)}
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 28px;list-style:none;padding:0;margin:26px 0 0}
+.built li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.built li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:2px;background:var(--sky)}
+.built li.n::before{background:transparent;box-shadow:inset 0 0 0 2px var(--rose)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:14px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:30px}
+.trust div{padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.trust p{color:var(--soft);font-size:15px;margin:0}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;margin-top:44px;max-width:860px}
+.av{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#3d4fd8,#ff5c8a);display:grid;place-items:center;font:700 28px "Space Grotesk",sans-serif}
+.contact{background:linear-gradient(135deg,#3d4fd8,#7a3fd0 55%,#ff5c8a);text-align:center}
+.contact p{margin-inline:auto;color:#f1eaff;font-size:18px}
+.contact .mail{display:inline-block;margin-top:10px;font:700 clamp(22px,3.4vw,38px) "Space Grotesk",sans-serif;color:#fff;overflow-wrap:anywhere}
+footer{padding:26px max(5vw,16px);color:#8b97c2;font-size:14px;background:#070d22}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.rv{opacity:0;translate:0 26px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;translate:0 0}
+@media(max-width:860px){.gapgrid,.two{grid-template-columns:minmax(0,1fr)}.pile{height:340px}nav .wrap{gap:14px}.uses{grid-template-columns:minmax(0,1fr)}.chip{font-size:13px;padding:8px 12px}}
+@media(max-width:520px){nav a{font-size:14px}nav b{font-size:18px}.founder{grid-template-columns:minmax(0,1fr)}.step em{display:none}.crit{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv,.step{opacity:1;translate:none}}
+</style>
 </head>
-
 <body>
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="spinner-border text-primary" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
+<div id="bar"></div>
+<nav id="nav"><div class="wrap"><b><i></i>Enligence</b><a href="#sopan">Sopan</a><a href="#climb">Skill map</a><a href="#pragya">Pragya</a><a href="#contact">Contact</a></div></nav>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white">
-        <div class="container">
-            <!-- Brand -->
-            <a href="index.html">
-                <img style="height:50px" alt="Image placeholder" src="assets/img/toplogo.png" id="navbar-logo">
-            </a>
-            <!-- Toggler -->
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse"
-                aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <!-- Collapse -->
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <ul class="navbar-nav mt-4 mt-lg-0 ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <!-- Main content -->
-    <section class="slice py-7">
-        <div class="container">
-            <div class="row row-grid align-items-center">
-                <div class="col-12 col-md-5 col-lg-6 order-md-2 text-center">
-                    <!-- Image -->
-                    <figure class="w-100">
-                        <img alt="Image placeholder" src="assets/img/svg/illustrations/illustration-3.svg"
-                            class="img-fluid mw-md-120">
-                    </figure>
-                </div>
-                <div class="col-12 col-md-7 col-lg-6 order-md-1 pr-md-5">
-                    <!-- Heading -->
+<header class="hero band">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="tag">Enligence AI Labs</div>
+  <h1>Every step, from first class to first job</h1>
+  <p>Sopan is one platform for everyone in a college: students, teachers, leaders, placements and research. Pragya, our AI engine, evaluates every skill along the way.</p>
+  <a class="btn p" href="#climb">Climb a skill</a><a class="btn s" href="#pragya">Watch Pragya mark</a>
+  <div class="stats">
+   <div><strong data-n="75000">75,000</strong>skills mapped</div>
+   <div><strong data-n="1500000" data-s="+">15,00,000+</strong>questions ready</div>
+   <div><strong data-n="150" data-s="+">150+</strong>subjects</div>
+  </div>
+ </div>
+ <div class="hint">Each light is a skill, rising step by step. Move your pointer to light the way.</div>
+</header>
 
+<section class="gap band" aria-label="The gap"><div class="wrap gapgrid">
+ <div class="rv">
+  <div class="tag">The gap is skill, not seats</div>
+  <h2>India has 4.50 crore students in 48,246 colleges</h2>
+  <p class="muted">Up 31.5% since 2014-15. But fewer than half of graduates who apply for jobs are found ready for them.</p>
+  <small class="src">AISHE 2023-24, Ministry of Education</small>
+ </div>
+ <div class="rv">
+  <div class="big" data-n="42.6" data-d="1" data-s="%">42.6%</div>
+  <div class="meter" aria-label="42.6 percent employable"><span class="y" id="my">employable</span><span class="n">not yet</span></div>
+  <small class="src">Down from 44.3%. Mercer | Mettl, India's Graduate Skill Index 2025</small>
+ </div>
+</div></section>
 
-                    <h1 class="display-4 text-center text-md-left mb-3">
-                        Striving to enlighten the <strong class="text-primary">intelligence</strong>
-                    </h1>
-                    <!-- Text -->
-                    <p class="lead text-center text-md-left text-muted">
-                        Innovative R&D with the aim to
-                        enlighten individual's intellectual, emotional and social intelligence.
-                    </p>
-                    <!-- Buttons -->
-                    <div class="text-center text-md-left mt-5">
-                        <a href="contact.html" class="btn btn-primary btn-icon">
-                            <span class="btn-inner--text">Get in touch</span>
-                            <span class="btn-inner--icon"><i data-feather="chevron-right"></i></span>
-                        </a>
-                        <a href="about.html" class="btn btn-neutral btn-icon d-lg-inline-block">Know more</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="slice slice-lg pt-lg-6 pb-0 pb-lg-6 bg-section-secondary">
-        <div class="container">
-            <!-- Title -->
-            <!-- Section title -->
-            <div class="row mb-5 justify-content-center text-center">
-                <div class="col-lg-6">
-                    <span class="badge badge-soft-success badge-pill badge-lg">
-                        Get started
-                    </span>
-                    <!-- Research and Develop innovative teaching and learning frameworks and related areas, 
-                    aids and products for all age groups and domains in diverse modalities with aim to 
-                    enlighten individual's intellectual, emotional and social intelligence -->
-                    <h2 class=" mt-4">Utilizing Technology and Brains to drive Learning</h2>
-                    <div class="mt-2">
-                        <p class="lead lh-180">Making available carefully crafted content in a personalized manner.</p>
-                    </div>
-                </div>
-            </div>
-            <!-- Card -->
-            <div class="row mt-5">
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body pb-5">
-                            <div class="pt-4 pb-5">
-                                <img src="assets/img/svg/illustrations/illustration-5.svg" class="img-fluid img-center"
-                                    style="height: 150px;" alt="Illustration" />
-                            </div>
-                            <h5 class="h4 lh-130 mb-3">Learning Simplified</h5>
-                            <p class="text-muted mb-0">Access to the right resources at the right time.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body pb-5">
-                            <div class="pt-4 pb-5">
-                                <img src="assets/img/svg/illustrations/illustration-6.svg" class="img-fluid img-center"
-                                    style="height: 150px;" alt="Illustration" />
-                            </div>
-                            <h5 class="h4 lh-130 mb-3">Teaching Demystified</h5>
-                            <p class="text-muted mb-0">Know what to teach, when to teach and how to teach.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card">
-                        <div class="card-body pb-5">
-                            <div class="pt-4 pb-5">
-                                <img src="assets/img/svg/illustrations/illustration-7.svg" class="img-fluid img-center"
-                                    style="height: 150px;" alt="Illustration" />
-                            </div>
-                            <h5 class="h4 lh-130 mb-3">Careers Magnified</h5>
-                            <p class="text-muted mb-0">Unleashing learner potential, driving towards personalized career
-                                paths.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="sopan" class="band"><div class="wrap two">
+ <div class="rv">
+  <div class="tag">Sopan, the step</div>
+  <h2>Nine tools, nine logins. Or one step up.</h2>
+  <p class="muted">Colleges juggle a learning platform, question papers in Word files, coding practice, aptitude tests, a language lab, accreditation spreadsheets and placement group chats. Nobody sees the whole student.</p>
+  <p class="muted">Sopan brings these jobs onto one platform with one sign-in, under the college's own name. Everyday work builds one skill record, and every role reads it. It works beside the college's ERP.</p>
+ </div>
+ <div class="pile" id="pile" aria-label="Separate tools come together into Sopan">
+  <div class="core"><b>Sopan</b><span>one sign-in · one skill record</span></div>
+ </div>
+</div>
+<div class="wrap roles" id="roles"></div>
+</section>
 
-    <footer class="position-relative" id="footer-main">
-        <div class="footer pt-lg-7 footer-light bg-light">
-            <!-- SVG shape -->
-            <div class="shape-container shape-line shape-position-top shape-orientation-inverse">
-                <svg width="2560px" height="100px" xmlns="http://www.w3.org/2000/svg"
-                    xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" x="0px" y="0px"
-                    viewBox="0 0 2560 100" style="enable-background:new 0 0 2560 100;" xml:space="preserve"
-                    class=" fill-section-secondary">
-                    <polygon points="2560 0 2560 100 0 100"></polygon>
-                </svg>
-            </div>
-            <!-- Footer -->
-            <div class="container pt-4">
-                <div class="row">
-                    <!-- Theme's logo -->
-                    <a href="index.html" class="bottomimage">
-                        <img alt="Image placeholder" src="assets/img/mainlogo.png" class="img-fluid" id="footer-logo">
-                    </a>
-    
-                </div>
-                <hr class="divider divider-fade divider-dark my-4">
-                <div class="row align-items-center justify-content-md-between pb-4">
-                    <div class="col-md-6">
-                        <div class="copyright text-sm font-weight-bold text-center text-md-left">
-                            &copy; 2020 <a href="index.html" class="font-weight-bold">Enligence</a>. All rights reserved
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <ul class="nav justify-content-center justify-content-md-end mt-3 mt-md-0">
-                            <li class="nav-item">
-                                <a class="nav-link" href="about.html">About</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="contact.html">Contact</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
-    <script src="assets/libs/svg-injector/dist/svg-injector.min.js"></script>
-    <script src="assets/libs/feather-icons/dist/feather.min.js"></script>
-    <script src="assets/js/quick-website.min.js"></script>
-    <script>
-        feather.replace({
-            'width': '1em',
-            'height': '1em'
-        })
-        window.addEventListener("load", function () {
-            setTimeout(function () {
-                document.querySelector('body').classList.add('loaded');
-            }, 300);
-        });
-    </script>
+<section id="climb" class="stairs band"><div class="wrap two">
+ <div class="rv">
+  <div class="tag">The skill map</div>
+  <h2>Every goal is a staircase</h2>
+  <p class="muted">Sopan knows which skills come before each one, across about 75,000 skills in more than 150 subjects. Pick a goal and watch its staircase build. When a student is stuck, Sopan checks the steps below and points to the one that is missing.</p>
+  <div class="goals" id="goals" role="group" aria-label="Pick a goal"></div>
+  <p class="ex">Example staircases, shortened to five steps.</p>
+ </div>
+ <div id="flight" aria-live="polite"></div>
+</div></section>
+
+<section id="pragya" class="pragya band"><div class="wrap two">
+ <div class="rv">
+  <div class="tag">Pragya</div>
+  <h2>The AI engine that evaluates skills</h2>
+  <p class="muted">Set your own rubric for an exam, an interview or a training course, and get instant, detailed feedback: what was strong, what was missing, and what to practise next. Pragya powers marking, mock interviews and speaking practice in Sopan.</p>
+  <div class="uses" id="uses"></div>
+ </div>
+ <div class="term rv" aria-label="Example of Pragya evaluating an answer">
+  <header><i></i><i></i><i></i><span>Pragya · marking an answer, example</span></header>
+  <div class="body">
+   <div class="q">Question: Why does a hash table give average O(1) lookup, and when does it fail?</div>
+   <div id="ans"></div>
+   <div id="crits"></div>
+   <div id="fb"></div>
+   <button class="btn s" id="again" type="button" style="margin-top:8px">Mark it again</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="rv">
+  <div class="tag">Honest status</div>
+  <h2>Built and working today</h2>
+ </div>
+ <ul class="built" id="built"></ul>
+ <div class="legend"><span>■ built</span><span style="color:var(--rose)">□ coming next</span><span>As of December 2026</span></div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+ <div class="rv"><div class="tag">Why trust us</div><h2>Teachers decide. The AI guides.</h2>
+ <p class="muted">The cloud is paid at actual cost with no per-student meter, support is renewed each year, and we do well when students are placed.</p></div>
+ <div class="trust" id="trust"></div>
+ <div class="founder rv">
+  <div class="av">AD</div>
+  <div><h3>Abhinav Dayal, founder</h3>
+  <p class="muted">PhD, Northwestern University; master's, IIT Delhi. His rendering research is now in Nvidia G-Sync. Has done pro bono work in Tier-2 and Tier-3 engineering colleges, and built skill2030, where placement-test dropout fell from 80% to 20%. Envisioned and built Sopan over seven years, grounded in research.</p></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact band"><div class="wrap">
+ <h2>Bring Sopan to your college</h2>
+ <p>We run pilots with colleges and partner with companies that hire from them. Write to us to start a pilot or a conversation.</p>
+ <a class="mail" href="mailto:abhinav@enligence.com">abhinav@enligence.com</a>
+</div></section>
+
+<footer><div class="wrap"><span>© Enligence AI Labs</span><span>Sopan and Pragya are products of Enligence</span></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+const onScroll=()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;$('bar').style.width=(m>0?h.scrollTop/m*100:0)+'%';$('nav').classList.toggle('on',h.scrollTop>30)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* hero: skills rising as a staircase, a learner light climbing it */
+const cv=$('sky'),cx=cv.getContext('2d');let W=0,H=0,pts=[],mouse={x:-999,y:-999};const t0=performance.now();
+const cols=['#5b6cff','#8fd3ff','#ff5c8a','#b9c3ff'];
+function seed(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ const n=Math.min(170,Math.round(W*H/9000));pts=[];
+ for(let i=0;i<n;i++){const s=Math.random(),step=Math.floor(s*7)/7,x=W*(.38+.6*s+(Math.random()-.5)*.08),y=H*(.92-.8*step-Math.random()*.1);
+  pts.push({x,y,bx:x,by:y,p:Math.random()*6.28,r:1+Math.random()*2.2,c:cols[i%4]})}}
+function draw(now){const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+ const k=(t*.06)%1,lx=W*(.38+.6*k),ly=H*(.92-.8*Math.floor(k*7)/7-.05);
+ for(const p of pts){p.x=p.bx+Math.sin(t*.6+p.p)*6;p.y=p.by+Math.cos(t*.5+p.p)*5}
+ cx.lineWidth=1;
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<90){cx.strokeStyle=`rgba(143,170,255,${(1-d/90)*.22})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ for(const p of pts){const g=Math.max(0,1-Math.min(Math.hypot(p.x-mouse.x,p.y-mouse.y),Math.hypot(p.x-lx,p.y-ly))/120);
+  cx.globalAlpha=.4+.6*g;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r+g*3,0,6.28);cx.fill();
+  if(g>.3){cx.globalAlpha=g*.25;cx.beginPath();cx.arc(p.x,p.y,p.r+12*g,0,6.28);cx.fill()}}
+ cx.globalAlpha=1;cx.fillStyle='#fff';cx.beginPath();cx.arc(lx,ly,4,0,6.28);cx.fill();
+ if(!reduce)requestAnimationFrame(draw)}
+const skyObs=new ResizeObserver(()=>{seed();if(reduce)draw(performance.now())});skyObs.observe(cv);
+const hero=cv.parentElement;
+hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse={x:e.clientX-b.left,y:e.clientY-b.top}});
+hero.addEventListener('pointerleave',()=>{mouse={x:-999,y:-999}});
+if(!reduce)requestAnimationFrame(draw);
+
+/* counters, Indian grouping */
+const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-IN');
+function count(el){if(reduce||el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'',t=performance.now();
+ const f=n=>{const k=Math.min(1,(n-t)/1600),e=1-(1-k)**3;el.textContent=fmt(to*e,d)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+document.querySelectorAll('.stats [data-n]').forEach(count);
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+ if(el.contains($('my')))$('my').style.width='42.6%';el.querySelectorAll('[data-n]').forEach(count);io.unobserve(el)}),{threshold:.2});
+const watch=root=>root.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+if(reduce)$('my').style.width='42.6%';
+
+/* the patchwork comes together */
+const tools=["Learning platform","Question papers in Word","Coding practice site","Aptitude test site","Language lab","NAAC and NBA spreadsheets","Mock interviews","Placement group chats","Research tools"];
+const pile=$('pile');
+pile.insertAdjacentHTML('afterbegin',tools.map((t,i)=>{const a=i/tools.length*6.283+.3;return `<div class="chip" style="left:${(50+Math.cos(a)*30).toFixed(1)}%;top:${(50+Math.sin(a)*40).toFixed(1)}%;transform:translate(-50%,-50%) rotate(${(i%3-1)*5}deg)">${t}</div>`}).join(''));
+const join=()=>{pile.querySelectorAll('.chip').forEach(c=>{c.style.left='50%';c.style.top='50%';c.style.transform='translate(-50%,-50%) scale(.4)'});pile.classList.add('join')};
+const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(join,reduce?0:1100);pio.disconnect()}},{threshold:.5});
+pio.observe(pile);
+const roles=[["Students","what to practise next"],["Teachers","who is falling behind, early"],["Principals","NAAC and NBA evidence, always ready"],["Placements","who is ready, and why"],["Researchers","sources found, cited and checked"],["Management","impact you can see"]];
+$('roles').innerHTML=roles.map(([a,b])=>`<div class="rv"><b>${a}</b><span>${b}</span></div>`).join('');
+
+/* staircase of prerequisites */
+const goals={
+ "Train a classification model":[["Calculate measures of central tendency","Statistics"],["Fit linear regression models","Statistics"],["Write Python functions","Programming"],["Split data for training and testing","Machine learning"],["Train a classification model","Machine learning"]],
+ "Read an ECG":[["Describe the heart's conduction system","Physiology"],["Place ECG electrodes correctly","Clinical skills"],["Measure heart rate from an ECG strip","Cardiology"],["Identify normal sinus rhythm","Cardiology"],["Interpret a 12-lead ECG","Cardiology"]],
+ "File a GST return":[["Record business transactions","Accounting"],["Classify supplies under GST","Taxation"],["Calculate input tax credit","Taxation"],["Reconcile purchases with supplier filings","Taxation"],["File a GST return","Taxation"]],
+ "Design a rammed earth wall":[["Test soil composition","Building materials"],["Select a stabiliser for earth","Building materials"],["Size a wall for its loads","Structures"],["Plan formwork and compaction","Construction"],["Design a rammed earth wall","Natural building"]]};
+let timers=[];
+function climb(name){timers.forEach(clearTimeout);timers=[];
+ $('goals').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===name)));
+ const st=goals[name];
+ $('flight').innerHTML=st.map(([s,sub],i)=>`<div class="step${i==st.length-1?' goal':''}" style="margin-left:${i*5}%"><i>${i+1}</i><span>${s}</span><em>${sub}</em></div>`).join('');
+ [...$('flight').children].forEach((el,i)=>{
+  if(reduce){el.classList.add('in');if(i<st.length-1)el.classList.add('done');return}
+  timers.push(setTimeout(()=>el.classList.add('in'),150+i*260));
+  if(i<st.length-1)timers.push(setTimeout(()=>el.classList.add('done'),300+st.length*260+i*220))})}
+$('goals').innerHTML=Object.keys(goals).map(g=>`<button type="button" data-g="${g}" aria-pressed="false">${g}</button>`).join('');
+$('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(b)climb(b.dataset.g)});
+climb(Object.keys(goals)[0]);
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){const on=document.querySelector('#goals [aria-pressed=true]');climb(on.dataset.g);cio.disconnect()}},{threshold:.4});cio.observe($('flight'));
+
+/* Pragya demo */
+const answer="A hash function maps each key to a bucket, so a lookup jumps straight to one slot instead of searching the whole table. With a good hash and a low load factor, each bucket holds few items, so the average cost is constant. It fails when many keys collide, for example with a poor hash or a full table; then lookups slow towards O(n) until the table is resized.";
+const crits=[["Core idea",92],["Average case",85],["Failure cases",78],["Clarity",88]];
+const fb="<b>Strong:</b> a clear link between hashing and direct access. <b>Missing:</b> name the ways to handle collisions, chaining and open addressing. <b>Practise next:</b> analyse a hash table's load factor.";
+$('crits').innerHTML=crits.map(([c])=>`<div class="crit"><span>${c}</span><div class="t"><b></b></div><span class="v">–</span></div>`).join('');
+$('fb').innerHTML=fb;
+let run=0;
+function scores(me){$('crits').querySelectorAll('.crit').forEach((c,i)=>setTimeout(()=>{if(me!==run)return;c.querySelector('b').style.width=crits[i][1]+'%';c.querySelector('.v').textContent=crits[i][1]},reduce?0:250+i*300));setTimeout(()=>{if(me===run)$('fb').classList.add('in')},reduce?0:1600)}
+function mark(){const me=++run,el=$('ans');el.classList.remove('end');$('fb').classList.remove('in');
+ $('crits').querySelectorAll('.crit').forEach(c=>{c.querySelector('b').style.width='0';c.querySelector('.v').textContent='–'});
+ if(reduce){el.textContent=answer;el.classList.add('end');scores(me);return}
+ let i=0;el.textContent='';const tick=()=>{if(me!==run)return;i+=3;el.textContent=answer.slice(0,i);if(i<answer.length)setTimeout(tick,22);else{el.classList.add('end');scores(me)}};tick()}
+$('again').addEventListener('click',mark);
+$('ans').textContent=answer;$('ans').classList.add('end');
+const mio=new IntersectionObserver(es=>{if(es[0].isIntersecting){mark();mio.disconnect()}},{threshold:.4});mio.observe($('ans'));
+
+const uses=[["Exams and assignments","essays, short answers and code, by rubric"],["Interviews","technical and spoken, for a job role"],["Speaking","spoken English and other languages"],["Training and HR","skills before and after training"]];
+$('uses').innerHTML=uses.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+const built=["Courses planned class by class","Class mode with an AI assistant","Exams to a blueprint","AI marking a teacher confirms","AI tutor from the teacher's own course","Lessons as podcasts","Virtual labs with a lab partner","Code judge: Python, C, C++, Java","Our own speech engine","Skill record and gap mining","Spaced revision","Mistake patterns for student and class","Outcome attainment and NBA report","Placements and mock interviews","Research desk and citations","People, attendance, timetable","Safety: report a concern"];
+const next=["Install in your own cloud","Alumni mentoring juniors","Consent-based blind hiring","Aptitude packs","Phone apps"];
+$('built').innerHTML=built.map(t=>`<li>${t}</li>`).join('')+next.map(t=>`<li class="n">${t}</li>`).join('');
+
+const trust=[["A teacher decides every mark","The AI suggests levels with reasons; nothing is released until a teacher confirms."],["Standards as plug-ins","NBA and NAAC run on one outcomes engine; new schemes add on."],["Private by default","A teacher's growth data is theirs to share; small groups are never broken out."],["AI help earns no marks","Help from the tutor is recorded. Only a student's own work counts."]];
+$('trust').innerHTML=trust.map(([a,b])=>`<div class="rv"><h3>${a}</h3><p>${b}</p></div>`).join('');
+
+watch(document);
+}
+</script>
 </body>
-
 </html>
